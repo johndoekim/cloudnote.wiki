@@ -1,1 +1,6 @@
 클라우드 공부 정리
+
+
+
+
+"Linux Command CheatSheet":https://gist.github.com/miranda-zhang/c580cc45bed3317501a6071726d929c0
