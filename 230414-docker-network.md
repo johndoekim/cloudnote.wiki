@@ -32,7 +32,21 @@
 
 
 ## Overlay
-* docker swarm에서 사용하는 네크워크로서 container들간에 통신하는 네트워크이다
+* The overlay network driver creates a distributed network among multiple Docker daemon hosts. This network sits on top of (overlays) the host-specific networks, allowing containers connected to it (including swarm service containers) to communicate securely when encryption is enabled. Docker transparently handles routing of each packet to and from the correct Docker daemon host and the correct destination container.
+
+### Encrypt traffic on an overlay network
+
+> All swarm service management traffic is encrypted by default, using the [AES algorithm](https://en.wikipedia.org/wiki/Galois/Counter_Mode) in GCM mode. Manager nodes in the swarm rotate the key used to encrypt gossip data every 12 hours.
+
+> To encrypt application data as well, add `--opt encrypted` when creating the overlay network. This enables IPSEC encryption at the level of the vxlan. This encryption imposes a non-negligible performance penalty, so you should test this option before using it in production.
+
+> When you enable overlay encryption, Docker creates IPSEC tunnels between all the nodes where tasks are scheduled for services attached to the overlay network. These tunnels also use the AES algorithm in GCM mode and manager nodes automatically rotate the keys every 12 hours.
+
+
+
+
+
+
 ## Null
 * Container들을 다른 컨테이너 또는 외부로 통신을 못하게 하는 것이다
 
