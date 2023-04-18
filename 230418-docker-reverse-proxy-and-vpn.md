@@ -9,3 +9,23 @@
 * 대부분의 방문자는 웹 사이트가 Reverse Proxy를 사용하고 있다는 것을 알지 못한다
 * Nginx는 Web Server와 Reverse Proxy를 동시에 사용할 수 있다
 * 잘 알려진 오픈소스 Reverse Proxy는 HAProxy가 있다
+
+## NGinX Proxy Manager
+
+* NGinX Proxy Manager(NPM)는 Docker Container로서 NGinX reverse proxied website를 구성하기 위한 Browser 기반 GUI로 실행된다
+* 외부에서 docker host로 80이나 443으로 접속하면 cotainer로 실행중인 NPM이 그 요청을 받아서 내부에 있는 Container로 Proxy 한다
+* www.student.local이나 sales.student.local로 접속할 때 docker host의 IP로 접속하게 되면 거기서 실행중인 NPM이 그 요청을 내부의 Container로 보내는 것이다
+* DNS Server를 운영해야 정상적으로 처리할 수 있다(SSL Certificate)
+* NPM은 웹서버 역할을 하는 docker cotainer를 위해 SSL 인증서를 만들어 보안을 구현한다
+* NPM를 설치하려면 docker와 docker-compose를 설치하고, 그 다음에는 디렉터리(npm)를 만들어 거기에 config.json과 docker-compose.yml 파일을 생성해야 한다
+
+
+### Nginx proxy manager 세팅
+
+1. http://ip:81 접속
+
+1. container들에 대한 proxy 설정
+
+1. hosts 파일 수정
+
+1. 포트 번호를 사용하지 않고 hosts에 저장한 주소로 연결
