@@ -127,20 +127,45 @@ Consul, etcd, zookeeper와 같은 외부 서비스를 사용하지 않아도 되
 3. docker node ls로 확인한다.
 
 
+### Docker swarm 명령어 정리
+
+* `docker swarm init` : Swarm 모드를 시작합니다.
+* `docker swarm join`: 노드를 Swarm 클러스터에 추가합니다.
+* `docker swarm leave`: 현재 노드를 Swarm 클러스터에서 제거합니다.
+* `docker node ls`: Swarm 클러스터의 노드 목록을 표시합니다.
+* `docker node rm`: Swarm 클러스터에서 노드를 제거합니다.
+* `docker service create`: 새로운 서비스를 생성합니다.
+* `docker service ls`: 현재 Swarm 클러스터 내의 서비스 목록을 표시합니다.
+* `docker service ps`: 서비스 내 컨테이너의 목록을 표시합니다.
+* `docker service scale`: 서비스의 레플리카 수를 변경합니다.
+* `docker service update`: 서비스의 설정을 업데이트합니다.
+* `docker service inspect`: 서비스의 상세 정보를 표시합니다.
+* `docker stack deploy`: 새로운 스택을 생성합니다.
+* `docker stack ls`: Swarm 클러스터 내의 스택 목록을 표시합니다.
+* `docker stack ps`: 스택 내 컨테이너의 목록을 표시합니다.
+* `docker stack services`: 스택 내 서비스 목록을 표시합니다.
+* `docker stack rm`: 스택을 제거합니다.
+* `docker config create`: 새로운 구성을 생성합니다.
+* `docker config ls`: Swarm 클러스터 내의 구성 목록을 표시합니다.
+* `docker config rm`: 구성을 제거합니다.
+* `docker secret create`: 새로운 시크릿을 생성합니다.
+
+
 
 ***
+docker gui로 상태 확인해보기
 
-• docker run -d --name=netdata \
-• -p 19999:19999 \
-• -v netdataconfig:/etc/netdata \
-• -v netdatalib:/var/lib/netdata \
-• -v netdatacache:/var/cache/netdata \
-• -v /etc/passwd:/host/etc/passwd:ro \
-• -v /etc/group:/host/etc/group:ro \
-• -v /proc:/host/proc:ro \
-• -v /sys:/host/sys:ro \
-• -v /etc/os-release:/host/etc/os-release:ro \
-• --restart unless-stopped \
-• --cap-add SYS_PTRACE \
-• --security-opt apparmor=unconfined \
-• netdata/netdata
+`docker run -d --name=netdata \`
+`-p 19999:19999 \`
+`-v netdataconfig:/etc/netdata \`
+`-v netdatalib:/var/lib/netdata \`
+`-v netdatacache:/var/cache/netdata \`
+`-v /etc/passwd:/host/etc/passwd:ro \`
+`-v /etc/group:/host/etc/group:ro \`
+`-v /proc:/host/proc:ro \`
+`-v /sys:/host/sys:ro \`
+`-v /etc/os-release:/host/etc/os-release:ro \`
+`--restart unless-stopped \`
+`--cap-add SYS_PTRACE \`
+`--security-opt apparmor=unconfined \`
+`netdata/netdata`
