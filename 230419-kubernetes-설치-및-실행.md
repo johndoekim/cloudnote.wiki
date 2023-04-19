@@ -74,37 +74,38 @@ container runtime: containerd, **cri-dockerd**
 
 ### go language 및 cri-dockerd 설치
 
+### go language
 
-`$ sudo wget https://storage.googleapis.com/golang/getgo/installer_linux`
+`sudo wget https://storage.googleapis.com/golang/getgo/installer_linux`
 
-`$ sudo chmod +x ./installer_linux`
+`sudo chmod +x ./installer_linux`
 
-`$ sudo ./installer_linux`
+`sudo ./installer_linux`
 
-`$ source ~/.bash_profile`
+`source ~/.bash_profile`
 
+### cri-dockerd
+`git clone https://github.com/Mirantis/cri-dockerd.git`
 
-`$ git clone https://github.com/Mirantis/cri-dockerd.git`
+`cd cri-dockerd`
 
-`$ cd cri-dockerd`
+`mkdir bin`
 
-`$ mkdir bin`
+`go build -o bin/cri-dockerd`
 
-`$ go build -o bin/cri-dockerd`
+`mkdir -p /usr/local/bin`
 
-`$ mkdir -p /usr/local/bin`
+`install -o root -g root -m 0755 bin/cri-dockerd /usr/local/bin/cri-dockerd`
 
-`$ install -o root -g root -m 0755 bin/cri-dockerd /usr/local/bin/cri-dockerd`
+`cp -a packaging/systemd/* /etc/systemd/system`
 
-`$ cp -a packaging/systemd/* /etc/systemd/system`
+`sed -i -e 's,/usr/bin/cri-dockerd,/usr/local/bin/cri-dockerd,' /etc/systemd/system/cri-docker.service`
 
-`$ sed -i -e 's,/usr/bin/cri-dockerd,/usr/local/bin/cri-dockerd,' /etc/systemd/system/cri-docker.service`
+`systemctl daemon-reload`
 
-`$ systemctl daemon-reload`
+`systemctl enable cri-docker.service`
 
-`$ systemctl enable cri-docker.service`
-
-`$ systemctl enable --now cri-docker.socket`
+`systemctl enable --now cri-docker.socket`
 
 
 ## k8s 설치
@@ -122,7 +123,7 @@ container runtime: containerd, **cri-dockerd**
 
 `kubeadm init --apiserver-advertise-address=192.168.56.121 --pod-network-cidr 10.244.0.0/16 --cri-socket unix://var/run/cri-dockerd.sock`
 
-표시되는 kubeadm join 구문 뒤에 --cri-socket unix://var/run/cri-dockerd.sock 를 붙여준다.
+작업 이후 표시되는 kubeadm join 구문 뒤에 `--cri-socket unix://var/run/cri-dockerd.sock` 를 붙여서 기록해둔다(워커 조인용)
 
 
 ### pod network 구성하기
@@ -141,6 +142,50 @@ pod 간의 통신을 위해 구성하는 것이다.
 
 
 
+## 쿠버네티스 명령어
+
+### 디플로이먼트 관련 명령어 
+
+디플로이먼트를 생성
+
+`kubectl create deployment deployment-name --image=image-name`
+
+생성한 디플로이먼트의 상태 확인.
+
+`kubectl get deployments`
+
+생성한 디플로이먼트의 상세 정보를 확인. "deployment-name"은 조회할 디플로이먼트의 이름.
+
+`kubectl describe deployment deployment-name`
+
+디플로이먼트를 삭제합니다.
+
+`kubectl delete deployment deployment-name`
+
+디플로이먼트 스케일 늘리기
+
+`kubectl scale deployment deployment-name --replicas=3`
+
+
+### 서비스 관련 명령어
+
+서비스를 생성
+
+`kubectl create service <service-type> <service-name> --tcp=<port>`
+
+서비스 정보 확인
+
+`kubectl get services`
+
+서비스 포트 포워딩
+
+`kubectl port-forward <pod-name> <local-port>:<pod-port>`
+
+
+
+
+
+
 ***
 
 ### 자동 완성
@@ -155,6 +200,7 @@ pod 간의 통신을 위해 구성하는 것이다.
 ## trouble shooting
 
 ### 완전 초기화 하기
+(워커 노드가 꼬였을때 이런식으로 초기화 하고 다시 재설치 
 
 1. `systemctl stop kubelet`
 1. `systemctl stop docker`
