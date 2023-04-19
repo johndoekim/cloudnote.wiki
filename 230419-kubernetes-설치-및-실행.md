@@ -200,7 +200,7 @@ pod 간의 통신을 위해 구성하는 것이다.
 ## trouble shooting
 
 ### 완전 초기화 하기
-(워커 노드가 꼬였을때 이런식으로 초기화 하고 다시 재설치 
+(워커 노드가 꼬였을때 이런식으로 초기화 하고 다시 재설치)
 
 1. `systemctl stop kubelet`
 1. `systemctl stop docker`
