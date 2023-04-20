@@ -39,23 +39,22 @@ container runtime: containerd, **cri-dockerd**
 * 내용
 
 
-`cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo`
 
 `[kubernetes]`
 
 `name=Kubernetes`
 
-`baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch`
+`baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64`
 
 `enabled=1`
 
 `gpgcheck=1`
 
-`gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg`
+`repo_gpgcheck=0`
 
-`exclude=kubelet kubeadm kubectl`
+`gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg` `https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg`
 
-`EOF`
+
 
 
 ### docker 설치하기 및 cgroup 변경
