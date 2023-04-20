@@ -19,7 +19,7 @@ container runtime: containerd, **cri-dockerd**
 
 ### br_netfilter Kernel Module 기능 켜기
 
-`modprobebr_netfilter`
+`modprobe br_netfilter`
 
 `echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables`
 
