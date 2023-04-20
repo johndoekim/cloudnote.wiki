@@ -205,7 +205,7 @@ pod 간의 통신을 위해 구성하는 것이다.
 1. `yum remove kubectl kubelet kubeadm kubernetes-cni -y`
 1. `rm -rf /etc/kubernetes /var/lib/kubelet /var/lib/etcd`
 1. `docker rm $(docker ps -aq) -f`
-1. `docker rm $(docker images -q) -f`
+1. `docker rmi $(docker images -q) -f`
 1. `rm -rf /var/lib/kubelet/*`
 
 
