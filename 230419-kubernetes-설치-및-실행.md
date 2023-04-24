@@ -32,8 +32,9 @@ container runtime: containerd, **cri-dockerd**
 
 그리고 reboot
 
-### Kubernetes Repository 구성하기
+## Kubernetes Repository 구성하기
 
+### 수동으로 하기
 `vi /etc/yum.repos.d/kubernetes.repo`
 
 * 내용
@@ -54,7 +55,10 @@ container runtime: containerd, **cri-dockerd**
 
 `gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg` `https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg`
 
-
+### 스크립트 통하여
+1. `cd /etc/yum.repos.d`
+1. `wget http://down.cloudshell.kr/k8s/kubernetes.repo`
+1. `yum repolist -y`
 
 
 ### docker 설치하기 및 cgroup 변경
@@ -70,7 +74,10 @@ container runtime: containerd, **cri-dockerd**
 `docker info | grep -i cgroup` 이후 systemd 변경 확인.
 
 
-### go language 및 cri-dockerd 설치
+## go language 및 cri-dockerd 설치
+
+### 스크립트 통하여 하기
+`curl http://down.cloudshell.kr/k8s/cri-dockerd.sh | bash`
 
 ### go language
 
@@ -136,7 +143,7 @@ pod 간의 통신을 위해 구성하는 것이다.
 
 `kubeadm join 192.168.219.120:6443 --token v9bekv.xnunyj3yntpg0h73 -- discovery-token-ca-cert-hash sha256:1dd1a00bd2dd4b970aafe5ce6ff93bcb3908e925ee507ddb9ef0e6180 1051062 --cri-socket unix://var/run/cri-dockerd.sock`
 
-와 같은 명령어를 실행한다.
+와 같은 형식의 명령어를 실행한다.
 
 
 
