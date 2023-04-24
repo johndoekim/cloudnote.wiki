@@ -141,7 +141,7 @@ pod 간의 통신을 위해 구성하는 것이다.
 
 ## 워커 노드
 
-`kubeadm join 192.168.219.120:6443 --token v9bekv.xnunyj3yntpg0h73 -- discovery-token-ca-cert-hash sha256:1dd1a00bd2dd4b970aafe5ce6ff93bcb3908e925ee507ddb9ef0e6180 1051062 --cri-socket unix://var/run/cri-dockerd.sock`
+`kubeadm join 192.168.219.120:6443 --token v9bekv.xnunyj3yntpg0h73 -- discovery-token-ca-cert-hash sha256:1dd1a00bd2dd4b970aafe5ce6ff93bcb3908e925ee507ddb9ef0e6180 --cri-socket unix://var/run/cri-dockerd.sock`
 
 와 같은 형식의 명령어를 실행한다.
 
