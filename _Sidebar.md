@@ -9,7 +9,7 @@
   - [Docker 기초](https://github.com/johndoekim/cloudnote/wiki/230412-docker-기초)
   - [Docker 커스텀 이미지와 볼륨](https://github.com/johndoekim/cloudnote/wiki/230413-도커-커스텀-이미지-및-데이터-볼륨-활용하기)
   - [Networking](https://github.com/johndoekim/cloudnote/wiki/230414-docker-network)
-  - [Docker 네트워킹고 Swarm](https://github.com/johndoekim/cloudnote/wiki/230418-docker-reverse-proxy-and-vpn)
+  - [Docker 네트워킹 및 Swarm](https://github.com/johndoekim/cloudnote/wiki/230418-docker-reverse-proxy-and-vpn)
   
 - [Kubernetes]
   - [k8s 설치](https://github.com/johndoekim/cloudnote/wiki/230419-kubernetes-설치-및-실행)
