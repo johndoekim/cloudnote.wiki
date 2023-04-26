@@ -103,7 +103,12 @@ Controller를 사용하지 않고 Pod을 실행하면 Pod이 죽었을 때 다�
 * 로그 수집기나 Monitoring Agent와 같은 Pod은 모든 Node에 하나씩 필요하다
 * Kube-Proxy, CNI(Flannel, kube-router)는 DaemonSet으로 배포되어 있음
 
-Daemon set과 ReplicaSet의 차이점
+`kubectl edit ds nginx-daemonset` 등으로 이미지 교체등 업데이트가 가능하다.
+
+`kubectl rollout undo ds nginx-daemonset` 이전 변경으로 롤백이 가능하다
+
+
+### Daemon set과 ReplicaSet의 차이점
 
 ![123](https://user-images.githubusercontent.com/127470168/234476488-7374671d-a3b0-4a87-a056-ea9e72ae0397.png)
 
@@ -111,3 +116,30 @@ Daemon set과 ReplicaSet의 차이점
 * ReplicaSet은 부하가 적은 node1에만 3개 할당됨
 
 ![234](https://user-images.githubusercontent.com/127470168/234477103-71fa3bc3-1328-400d-a8c7-68cc87a94134.png)
+
+
+
+## StatefulSet
+
+* Kubernetes는 Stateless 작업에 적합하지만 Stateful에도 사용할 수 있다
+* k8s에서 Stateful이란 관계를 계속 유지하는 것을 말하며, 주로 StatefulSet으로 pod을 생성할 때 적용된다
+* StatefulSet은 관계의 상태를 유지해야 하는 application을 관리할 때 사용한다
+* 주로 Pod의 이름 순서와 고유성을 보장하는데 사용한다
+
+* 상태를 유지하는 항목
+
+1. Pod 이름을 순서대로 명명(0~N)
+
+1. Network (Headless Service)
+
+1. StatefulSet으로 생성된 Pod의 전용 Volume(PVC 이름)에 연결
+
+**StatefulSet은 분산 아키텍쳐를 가지고 있는 Solution에 적합하다. 즉, 각 Pod 마다 고유한 역할과 안정적인 운영을 할 수 있다**
+* ex)
+Database Clustering, Failover
+
+
+**StatefulSet으로 Pod이 생성된 경우에는 Pod이 삭제되면 자동으로 Pod이 생성되는데, 이전의 삭제된 Pod 이름과 동일한 이름으로 생성된다**
+
+![3](https://user-images.githubusercontent.com/127470168/234479229-000c9091-97d5-4c5b-af95-f6a299a97a74.png)
+
