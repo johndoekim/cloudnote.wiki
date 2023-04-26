@@ -158,3 +158,17 @@ Headless Service로 원하는 팟 접속
 ![6778](https://user-images.githubusercontent.com/127470168/234484931-55550631-84a9-4efd-a574-15732cbe0096.png)
 
 
+
+
+
+***
+
+
+### Scale과 Roll back 할 수 있는 Controller
+
+Pod을 Scale out 및 Scale in 할 수 있는 Controller (--replicas 사용)
+
+* Replication Controller, ReplicaSet, Deployment, StatefulSet
+
+### Pod을 Rolling Update 및 Roll Back 할 수 있는 Controller
+* Deployment, DaemonSet, StatefulSet
