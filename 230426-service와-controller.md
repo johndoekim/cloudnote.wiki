@@ -56,3 +56,58 @@ Ingress는 URL 패턴 뿐만 아니라 패스에 대한 기반 라우팅을 지�
 * Cluster의 모든 Nod에 각각 한 개씩의 Pod만 실행하게 하는 것은 DaemonSet
 * Stateless 앱을 실행하는 Container를 Stateful로 실행하는 것이 StatefulSet
 * 1회성으로 작업하게 하는 것은 Job, 주기적으로 그 Job을 실행하는 것이 CronJob
+
+
+
+## Replication Controller
+
+> 지정한 숫자만큼의 Pod이 항상 Cluster 안에서 실행되도록 한다
+Controller를 사용하지 않고 Pod을 실행하면 Pod이 죽었을 때 다시 자동으로 살아나지 못한다
+특정한 Node가 고장나서 shutdown되었을 때 Replication Controller 없이 실행되던 Pod은 같이 삭제되지만, Replication Controller의 제어를 받는 Pod는 살아있는 다른 Node에 다시 생성된다. 규정한 Pod 개수보다 적으면 Pod Template를 기준으로 늘리고, 혹시 더 많은 Pod이 실행되고 있으면 최근에 생성된 것을 삭제한 Replication Controller가 어떤 Pod을 관리하는지를 결정하는 것이 Selector이다. Replication Controller의 향상된 Controller가 ReplicaSet이다.
+**Pod을 배포할 때는 가능하면 Deployment로 하는 것을 권장한다.** 그러면 Deployment-ReplicaSet-Pod가 동시에 생성되어 Pod이 배포되고, Node에 문제가 생겼을 때도 ReplicatSet에 할당된 정보를 기준으로 자동으로 다시 Pod이 생성된다
+
+## Deployment
+
+* Deployment는 ReplicaSet을 사용하여 Pod 개수를 조정한다
+* Deployment를 생성하면 자동으로 ReplicaSet과 Pod이 생성된다
+* 반대로 Deployment를 삭제하면 ReplicaSet이 삭제되어 결국 Pod까지 삭제된다
+*** Pod의 Rolling update 및 Rolling back을 위해 주로 사용한다**
+
+### Deployment의 Rolling update 및 back 활용
+
+`kubectl apply -f deployment-v1.yaml --record` 실행
+
+`kubectl set image deploy app-deploy myweb-con1=nginx:1.15 --record`
+
+`kubectl set image deploy app-deploy myweb-con1=nginx:1.16 --record`
+
+`kubectl rollout status deployment app-deploy` 상태를 본다.
+
+`kubectl rollout history deployment app-deploy` 기록을 본다
+
+`kubectl rollout pause deploy app-deploy` 업데이트를 일시중지한다
+
+`kubectl rollout resume deploy app-deploy` 업데이트를 재개한다
+
+`kubectl rollout history deploy app-deploy` 
+
+`kubectl rollout undo deploy app-deploy` 버전을 되돌린다
+
+`kubectl rollout undo deploy app-deploy --to-revision=2` 특정 버전으로 되돌린다
+
+
+
+## Daemon Set
+* Cluster의 모든 Node에 Pod를 한 개씩만 배정한다
+* Node별로 하나의 Pod가 동작해야 할 때 사용한다
+* 로그 수집기나 Monitoring Agent와 같은 Pod은 모든 Node에 하나씩 필요하다
+* Kube-Proxy, CNI(Flannel, kube-router)는 DaemonSet으로 배포되어 있음
+
+Daemon set과 ReplicaSet의 차이점
+
+![123](https://user-images.githubusercontent.com/127470168/234476488-7374671d-a3b0-4a87-a056-ea9e72ae0397.png)
+
+* DaemonSet은 각 노드에 1개씩 할당됨
+* ReplicaSet은 부하가 적은 node1에만 3개 할당됨
+
+![234](https://user-images.githubusercontent.com/127470168/234477103-71fa3bc3-1328-400d-a8c7-68cc87a94134.png)
