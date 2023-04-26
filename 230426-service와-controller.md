@@ -71,7 +71,7 @@ Controller를 사용하지 않고 Pod을 실행하면 Pod이 죽었을 때 다�
 * Deployment는 ReplicaSet을 사용하여 Pod 개수를 조정한다
 * Deployment를 생성하면 자동으로 ReplicaSet과 Pod이 생성된다
 * 반대로 Deployment를 삭제하면 ReplicaSet이 삭제되어 결국 Pod까지 삭제된다
-*** Pod의 Rolling update 및 Rolling back을 위해 주로 사용한다**
+* **Pod의 Rolling update 및 Rolling back을 위해 주로 사용한다**
 
 ### Deployment의 Rolling update 및 back 활용
 
