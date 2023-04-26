@@ -1,3 +1,5 @@
+# Service
+
 ## External Name
 * Cluster 내부에서 외부도메인을 설정하여 Name Resolution하는 서비스
 * g ➔ google.com으로 변환
@@ -41,3 +43,16 @@ Ingress는 여러 도메인 이름을 지원하여 서로 다른 도메인 이�
 
 ### 패스 기반 라우팅
 Ingress는 URL 패턴 뿐만 아니라 패스에 대한 기반 라우팅을 지원합니다. 이를 통해 클라이언트 요청 경로에 따라 서비스에 대한 요청을 라우팅할 수 있습니다.
+
+
+
+
+***
+
+# Controller
+
+* Pod을 관리하는 것이 다양한 종류의 Controller이다
+* 오랜 시간동안 계속 서비스하기 위한 Controller에는 ReplicaSet, ReplicationController, Deployment
+* Cluster의 모든 Nod에 각각 한 개씩의 Pod만 실행하게 하는 것은 DaemonSet
+* Stateless 앱을 실행하는 Container를 Stateful로 실행하는 것이 StatefulSet
+* 1회성으로 작업하게 하는 것은 Job, 주기적으로 그 Job을 실행하는 것이 CronJob
