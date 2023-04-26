@@ -113,7 +113,7 @@ Controller를 사용하지 않고 Pod을 실행하면 Pod이 죽었을 때 다�
 ![123](https://user-images.githubusercontent.com/127470168/234476488-7374671d-a3b0-4a87-a056-ea9e72ae0397.png)
 
 * DaemonSet은 각 노드에 1개씩 할당됨
-* ReplicaSet은 부하가 적은 node1에만 3개 할당됨
+* ReplicaSet은 부하가 적은 node에 알아서 할당됨
 
 ![234](https://user-images.githubusercontent.com/127470168/234477103-71fa3bc3-1328-400d-a8c7-68cc87a94134.png)
 
