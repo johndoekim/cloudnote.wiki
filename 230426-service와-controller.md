@@ -143,3 +143,18 @@ Database Clustering, Failover
 
 ![3](https://user-images.githubusercontent.com/127470168/234479229-000c9091-97d5-4c5b-af95-f6a299a97a74.png)
 
+
+
+
+Headless Service로 원하는 팟 접속
+
+![345](https://user-images.githubusercontent.com/127470168/234482287-c5d7900b-94bb-4b48-85f5-1bbd30b43963.png)
+
+
+
+
+주소로 안정적으로 접속
+
+![6778](https://user-images.githubusercontent.com/127470168/234484931-55550631-84a9-4efd-a574-15732cbe0096.png)
+
+
