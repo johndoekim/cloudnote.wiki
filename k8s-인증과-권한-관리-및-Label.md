@@ -145,7 +145,9 @@ yaml 파일의 Label과 Selector 구분
 
 
 
-### label 관리 명령어
+## label 관리 명령어
+
+### pod에 대한 label 관리 명령어
 
 특정한 label을 가진 팟을 검색하기
 
@@ -169,3 +171,21 @@ Pod의 Label을 완전히 새로운 것으로 추가하기(key가 다른 것)
 Pod의 기존 label 삭제하기(key다음에 – 추가)
 
 `kubectl label pod cmd-pod run-`
+
+
+### node 라벨 관리 명령어
+
+Node의 특징인 gpu, ssd 등을 기록한다. pod을 배치할 때 특정한 node의 label 값을 참고하여 할당할 수 있다
+
+`kubectl label nodes 노드이름 key1=value key2=value`
+
+`kubectl label nodes node1 gpu=true disk=ssd`
+
+`kubectl label nodes node2 gpu=true`
+
+
+yaml의 노드 셀렉터를 활용하여 특정 노드에 팟을 배치시킨다.
+
+<img width="295" alt="Screenshot 2023-04-27 at 4 14 07 PM" src="https://user-images.githubusercontent.com/127470168/234787383-770e38a7-481d-4e39-9ece-b4c358c82260.png">
+
+
