@@ -16,6 +16,7 @@
   - [k8s 기본 명령어와 관리도구](https://github.com/johndoekim/cloudnote/wiki/230421-k8s-기본-명령어와-관리도구)
   - [k8s pod 관리 및 로드밸런서](https://github.com/johndoekim/cloudnote/wiki/230425-k8s-pod-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C)
   - [k8s service와 controller](https://github.com/johndoekim/cloudnote/wiki/230426-service%EC%99%80-controller)
+  - [k8s label, 유저 관리 및 인증](https://github.com/johndoekim/cloudnote/wiki/230427-k8s-인증,-권한-관리-및-Label,-ConfigMap,-Secret)
 
 - [IT 인프라와 클라우드]
   - [IT infrastructure 개요](https://github.com/johndoekim/cloudnote/wiki/230331-it-infrastructure-개요)
