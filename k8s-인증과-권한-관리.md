@@ -28,7 +28,7 @@ API 요청 시 K8S API Server의 처리 과정
 1. `passwd devuser`
 1. `su - devuser`
 1. `su root`
-1. `mkdir -p /devuser/.kube`
+1. `mkdir -p ~/devuser/.kube`
 1. `cp -i /etc/kubernetes/admin.conf ~devuser/.kube/config`
 1. `chown devuser:root ~devuser/.kube/config`
 1. `su - devuser`
@@ -84,3 +84,47 @@ API 요청 시 K8S API Server의 처리 과정
 
 
 .crt 파일은 인증서 파일로서, 이것은 devuser에 대한 인증서 파일(devuser.crt)
+
+
+## 권한 관리-Role 및 RoleBinding
+
+### Role Verb 설명
+* create: 새로운 resource 생성하기
+* get: 개별 resource 조회하기
+* list: 여러 건의 resource 조회하기
+* update: 기존 resource 내용 전체 update하기
+* patch: 기존 resource 중 일부 내용 변경하기
+* delete: 개별 resource 삭제하기
+* deletecollection: 여러 resource 삭제하기
+
+
+### Role 생성하기
+
+`kubectl create role developer_role --verb=create --verb=get --verb=list -- verb=update --verb=delete --resource=pods`
+
+developer_role은 팟에 대해 생성, 조회, 업데이트, 삭제 권한을 가지고 있다.
+
+### Rolebind 생성하기
+
+`kubectl create rolebinding developer-binding-devuser --role=developer_role -- user=devuser`
+
+### kubeconfig에 devuser 추가하기
+`kubectl config set-credentials devuser --client-key=devuser.key --client- certificate=devuser.crt --embed-certs=true`
+
+### devuser를 context에 추가하기
+`kubectl config set-context devuser --cluster=kubernetes --user=devuser`
+
+
+### user context 관련 명령어
+
+foo 유저로 변경
+
+`k config use-context foo` 
+
+현재 유저 조회
+
+`kubectl config current-context` 
+
+유저 목록 조회(현재 유저는 * 표시)
+
+`k config get-contexts` 
