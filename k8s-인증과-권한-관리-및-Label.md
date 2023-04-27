@@ -128,3 +128,44 @@ foo 유저로 변경
 유저 목록 조회(현재 유저는 * 표시)
 
 `k config get-contexts` 
+
+
+
+***
+# Label
+
+k8s의 object의 특성을 수동으로 입력하여 검색, 삭제, 수정, Pod의 특정 노드에 배정에 활용한다
+Label은 "key: value"로 생성하고 언제든지 kubectl label로 수정할 수 있다
+**Service 및 각종 Controller들이 Pod을 관리할 때 Controller의 selector 값과 Pod의 label 값이 같아야 진행된다**
+
+
+yaml 파일의 Label과 Selector 구분
+
+<img width="243" alt="Screenshot 2023-04-27 at 3 57 28 PM" src="https://user-images.githubusercontent.com/127470168/234783925-4b77fbac-ada6-46cc-b818-f7b728fb86b4.png">
+
+
+
+### label 관리 명령어
+
+특정한 label을 가진 팟을 검색하기
+
+`k get pod -l --selector`
+
+`k get pod -l  `
+
+
+Pod에 라벨 추가하기
+
+`kubectl label pod pod-no-label app=nginx`
+
+Pod의 기존 label값 수정하기
+
+`kubectl label pod pod-no-label app=login --overwrite`
+
+Pod의 Label을 완전히 새로운 것으로 추가하기(key가 다른 것)
+
+`kubectl label pod cmd-pod app=nginx release=stable`
+
+Pod의 기존 label 삭제하기(key다음에 – 추가)
+
+`kubectl label pod cmd-pod run-`
