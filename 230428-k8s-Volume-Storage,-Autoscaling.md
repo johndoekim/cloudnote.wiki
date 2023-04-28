@@ -99,6 +99,18 @@ Reduced maintenance time because the autoscaler can adjust CPU and memory reques
 
 
 
+## Metrics Server
+
+메트릭 설치
+`kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml`
+
+
+### troubleshooting
+`kubectl edit deplotments.app -n kube-system metrics-server`
+
+args에 추가
+
+`- --kubelet-insecure-tls`
 
 ***
 
