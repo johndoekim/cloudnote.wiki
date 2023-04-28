@@ -88,6 +88,16 @@ Data persistence: PV and PVC enable data to persist beyond the lifetime of a pod
 * • 할당된 CPU/Memory의 임계치를 넘으면 Pod Template을 변경하여 Pod의 resource 할당 값을 변경한 후 Pod을 다시 시작한다
 
 
+### Vertical Pod autoscaling provides the following benefits
+
+
+> Setting the right resource requests and limits for your workloads improves stability and cost efficiency. If your Pod resource sizes are smaller than your workloads require, your application can either be throttled or it can fail due to out-of-memory errors. If your resource sizes are too large, you have waste and, therefore, larger bills.
+Cluster nodes are used efficiently because Pods use exactly what they need.
+Pods are scheduled onto nodes that have the appropriate resources available.
+You don't have to run time-consuming benchmarking tasks to determine the correct values for CPU and memory requests.
+Reduced maintenance time because the autoscaler can adjust CPU and memory requests over time without any action on your part.
+
+
 
 
 ***
