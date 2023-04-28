@@ -54,3 +54,49 @@ Dynamic provisioning: Kubernetes can automatically provision storage resources w
 
 Data persistence: PV and PVC enable data to persist beyond the lifetime of a pod, which means that data can survive pod failures or rescheduling. This is especially useful for stateful applications that require data to be available across multiple pods or replicas.
 
+
+
+
+# Kubernetes Autoscaling
+
+## Cluster Autoscaler
+
+* Pod이 node의 resource를 할당받지 못해 Pending될 때 node를 추가하여 이 문제를 해결하는 것
+* 주로 CSP(Cloud Solution Provider)에서 이용
+
+## Horizontal Pod Autoscaler(HPA)
+* 반드시 k8s cluster의 kube-system에 Metrics Server가 존재해야 한다
+* Deployment, RS, Service를 만들어서 Pod(=Application)을 운영한다
+* Client의 다량 동시 접속으로 인해 Pod을 늘려야 하는 상황인데, 이 때 HPA가 Deployment에게 명령하여 Pod 수량을 늘리게 하여 안정적인 Client 접속을 보장한다
+
+### HPA 동작 조건
+* • HPA는 기본 30초 간격으로 Pod resource 사용량을 check하여 HPA에 설정한 임계값을 초과할 경우 Pod을 확장한다
+* • HPA는 metrics가 안정되도록 하기 위해 HPA event 후에 3분을 기다린 후에 Scale out
+* • HPA는 replicas의 수량이 요동치는 변동을 겪지 않도록 하기 위해 HPA event 후에 5분을 기다린 후에 Scale in
+* • HPA는 Deployment에서 최적으로 동작한다. HPA에서 target으로 설정된 Deployment의 replicas를 직접적으로 수정하는 것은 바람직하지 않다
+
+
+## Vertical Pod Autoscaler(VPA)
+
+* • VPA의 metrics check 간격은 10초
+* • VPA의 변경으로 인해 모든 Pod들이 Restart되는 것을 방지하기 위해 Pods Distribution Budget(PDB)가 반영
+* • Pod을 Restart하지 않고 Resource를 변경할 수 없다
+* • Pod은 Stop 된 후에 새로 할당된 resource들을 기반으로 rescheduling
+* • VPA와 HPA는 서로 호환되지 않으며, 동일한 Pod에서 동작되지 않는다
+* • Cluster 내에서 이둘을 사용하기 위해서는 구성할때 사용 범위를 확실하게 분리해야 한다
+* • VPA는 resource request만 조정하고 limit은 설정하지 않으므로 오동작하는 application이 resource를 잠식할 수 있음에 주의한다
+* • 할당된 CPU/Memory의 임계치를 넘으면 Pod Template을 변경하여 Pod의 resource 할당 값을 변경한 후 Pod을 다시 시작한다
+
+
+
+
+***
+
+### HPA, VPA, CPU LIMIT
+
+https://www.reddit.com/r/kubernetes/comments/12he7aa/cpu_limits/
+
+https://www.reddit.com/r/kubernetes/comments/p7t5hl/hpa_vs_vpa/
+
+https://www.reddit.com/r/kubernetes/comments/rpmeax/strategies_to_scale_on_kubernetes/
+
