@@ -153,9 +153,11 @@ cmd 환경에서 접속하기
 이렇게 설정한다.
 
 
+
 aws의 등록된 도메인에서 네임서버를 cloudflare 측에서 알려 주는것으로 바꾼다.
 
 <img width="1384" alt="Screenshot 2023-05-02 at 5 40 15 PM" src="https://user-images.githubusercontent.com/127470168/235620069-3db106d1-5c50-4e20-b40e-d50abfe6994f.png">
+
 
 
 
