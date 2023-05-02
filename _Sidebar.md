@@ -19,6 +19,9 @@
   - [k8s label, 유저 관리 및 인증](https://github.com/johndoekim/cloudnote/wiki/230427-k8s-인증,-권한-관리-및-Label,-ConfigMap,-Secret)
   - [k8s Volume Storage, Autoscaling](https://github.com/johndoekim/cloudnote/wiki/230428-k8s-Volume-Storage,-Autoscaling)
 
+- [AWS]
+  - [AWS 기초 및 CLOUDFLARE](https://github.com/johndoekim/cloudnote/wiki/230502-AWS-기초-및-CLOUDFLARE)
+
 
 - [IT 인프라와 클라우드]
   - [IT infrastructure 개요](https://github.com/johndoekim/cloudnote/wiki/230331-it-infrastructure-개요)
