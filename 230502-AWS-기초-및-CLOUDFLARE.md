@@ -58,9 +58,33 @@ EC2 인스턴스의 Public IPv4 DNS를 복사
 
 ### 스태틱 페이지 만들기
 
-<img width="800" alt="Screenshot 2023-05-02 at 1 57 42 PM" src="https://user-images.githubusercontent.com/127470168/235587582-5306324a-a216-4a30-a707-37f17b240a42.png">
-<img width="1440" alt="Screenshot 2023-05-02 at 2 00 36 PM" src="https://user-images.githubusercontent.com/127470168/235587597-677aed48-6890-40f8-8959-9c877b52beec.png">
+버킷을 도메인과 같은 주소로 만든다.
 
+ex)`class.msamumbai.click`
+
+<img width="800" alt="Screenshot 2023-05-02 at 1 57 42 PM" src="https://user-images.githubusercontent.com/127470168/235587582-5306324a-a216-4a30-a707-37f17b240a42.png">
+
+index.html 파일을 업로드 하고 설정한다.
+
+
+
+<img width="660" alt="Screenshot 2023-05-03 at 9 51 51 AM" src="https://user-images.githubusercontent.com/127470168/235816384-23e0727b-b5bf-405a-9c35-1a1f1d021fb5.png">
+
+
+<img width="1038" alt="Screenshot 2023-05-03 at 9 52 20 AM" src="https://user-images.githubusercontent.com/127470168/235816387-6d2a0db2-e88e-425d-a3da-9e46a6761b5a.png">
+
+<img width="798" alt="Screenshot 2023-05-03 at 9 52 34 AM" src="https://user-images.githubusercontent.com/127470168/235816391-b2e8b14e-c3d8-4df3-a8fc-8345fa80c2a9.png">
+
+위의 세장과 같이 버켓 정책을 만든다.
+
+버켓 정책을 만들때 마지막에 /*을 추가한다.
+
+
+
+<img width="1401" alt="Screenshot 2023-05-03 at 9 54 01 AM" src="https://user-images.githubusercontent.com/127470168/235816393-d3f57984-54c3-4d54-bc29-a4f02febcdb7.png">
+
+
+cloudflare의 자신의 도메인을 클릭하여 dns 설정에 가서 cname 클릭 후 target엔 버킷 스태틱 웹페이지의 엔드포인트를 설정한다.
 
 
 
