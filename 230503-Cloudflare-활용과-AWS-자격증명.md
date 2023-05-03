@@ -68,4 +68,54 @@
 
 
 
+***
+
+
+# AWS 자격 증명
+
+## AWS Configure
+
+AWS CLI를 사용하기.
+
+
+awscli 패키지가 설치 되어 있어야 한다.
+
+터미널 혹은 파워쉘에서 `aws --version`으로 설치를 확인한다
+
+
+
+IAM으로 이동한다.
+
+
+보안 자격 증명에서 access key pair를 생성한다.
+
+<img width="1386" alt="Screenshot 2023-05-03 at 3 36 24 PM" src="https://user-images.githubusercontent.com/127470168/235848895-51579aed-0cd0-48a5-a379-b3a3178aaacf.png">
+
+<img width="799" alt="Screenshot 2023-05-03 at 3 36 44 PM" src="https://user-images.githubusercontent.com/127470168/235848918-7ec6d35f-cdb8-4106-a5ea-d5786e05dbdf.png">
+
+
+터미널에서 aws configure를 실행 후 받은 키 값의 페어를 넣는다.
+
+<img width="547" alt="Screenshot 2023-05-03 at 3 59 43 PM" src="https://user-images.githubusercontent.com/127470168/235854162-3217f4b2-995d-48bd-8f25-7c8fc84cdeca.png">
+
+다음과 같이 실행된다.
+
+<img width="482" alt="Screenshot 2023-05-03 at 3 41 07 PM" src="https://user-images.githubusercontent.com/127470168/235854218-0e1c7a7f-9ba4-4723-957f-751d4cf89e97.png">
+
+
+
+centos에서도 
+
+`yum install -y python3 python3-pip `
+`pip3 install awscli`
+
+다음과 같은 명령어로 awscli를 설치 한다.
+
+
+마찬가지로 aws configure를 실행 후 키 페어를 넣는다.
+
+<img width="733" alt="Screenshot 2023-05-03 at 3 59 10 PM" src="https://user-images.githubusercontent.com/127470168/235854291-bacacb5d-fc0c-46ce-b8e3-0ee565b6fd62.png">
+
+
+다음과 같이 aws 명령어를 사용 할 수 있다.
 
