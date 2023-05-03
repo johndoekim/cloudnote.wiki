@@ -120,6 +120,33 @@ centos에서도
 다음과 같이 aws 명령어를 사용 할 수 있다.
 
 
+# IAM 계정 생성하고 권한 주기
+
+
+<img width="1058" alt="Screenshot 2023-05-03 at 5 23 14 PM" src="https://user-images.githubusercontent.com/127470168/235868355-c07f4a27-8c22-4538-9338-75d87fc55f9d.png">
+
+m4user2 계정에겐 s3 full access 권한만 부여
+
+다다음과 같이 ec2는 접근 불가능 하다.
+
+
+<img width="1137" alt="Screenshot 2023-05-03 at 5 19 17 PM" src="https://user-images.githubusercontent.com/127470168/235868909-3499ce07-c085-42da-a821-55c44b3559f0.png">
+
+s3는 접근 가능하다
+
+<img width="1362" alt="Screenshot 2023-05-03 at 5 26 05 PM" src="https://user-images.githubusercontent.com/127470168/235870052-b7295e3e-88ee-48f7-8fe5-e410d6780e72.png">
+
+
+
+외부에서 접속하여 aws cli중 s3 관련 명령어를 사용할때도
+
+s3 관련 권한이 있는 사용자 계정의 Access keys를 사용해야 접근 가능하다.
+
+<img width="600" alt="Screenshot 2023-05-03 at 5 33 48 PM" src="https://user-images.githubusercontent.com/127470168/235870172-bb253422-4a1a-4a3b-821b-8f9c97aa756d.png">
+
+
+
+
 
 
 
