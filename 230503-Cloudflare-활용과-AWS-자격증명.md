@@ -119,3 +119,25 @@ centos에서도
 
 다음과 같이 aws 명령어를 사용 할 수 있다.
 
+
+
+
+
+***
+
+## 각 OS별 사용자 계정
+
+* Windows Server : administrator (암호 생성)
+* Windows 10, 11 : 설치할 때 사용자를 생성(administrator는 비활성화 상태)
+ - 관리자 권한으로 PowerShell(Terminal) 실행하여 `net users administrator /active:yes` 계정을 생성하고 `net users administrator *`로 암호를 만든다
+
+* CentOS : root 계정(암호는 생성한 것)
+* RHEL: root 계정(암호는 생성한 것)
+
+### ec2에서
+
+* Amazon Linux : ec2-user (Private Key required)
+* Ubuntu: ubuntu (Private Key required)
+* centos: centos (Private Key required)
+
+
