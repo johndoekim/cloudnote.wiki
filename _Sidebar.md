@@ -22,6 +22,7 @@
 - [AWS]
   - [AWS 기초 및 Cloudflare](https://github.com/johndoekim/cloudnote/wiki/230502-AWS-기초-및-CLOUDFLARE)
   - [AWS IAM 및 Cloudflare 터널](https://github.com/johndoekim/cloudnote/wiki/230503-Cloudflare-%ED%99%9C%EC%9A%A9%EA%B3%BC-AWS-%EC%9E%90%EA%B2%A9%EC%A6%9D%EB%AA%85)
+  - [AWS IAM](https://github.com/johndoekim/cloudnote/wiki/230504-AWS-IAM)
 
 
 - [IT 인프라와 클라우드]
