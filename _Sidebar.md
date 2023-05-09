@@ -24,6 +24,7 @@
   - [AWS IAM 및 Cloudflare 터널](https://github.com/johndoekim/cloudnote/wiki/230503-Cloudflare-%ED%99%9C%EC%9A%A9%EA%B3%BC-AWS-%EC%9E%90%EA%B2%A9%EC%A6%9D%EB%AA%85)
   - [AWS IAM](https://github.com/johndoekim/cloudnote/wiki/230504-AWS-IAM)
   - [AWS EC2](https://github.com/johndoekim/cloudnote/wiki/230508-EC2)
+  - [AWS EC2, S3](https://github.com/johndoekim/cloudnote/wiki/230509-EC2,-S3)
 
 
 - [IT 인프라와 클라우드]
