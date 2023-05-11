@@ -21,3 +21,12 @@ AWS Elastic Beanstalk는 개발자가 애플리케이션 Code를 업로드하면
 * Server Provisioning, Load Balancing, Auto Scaling, Monitoring 등 서버 관리 작업을 대부분 AWS가 처리하여 준다
 * 또한 Log 및 지표(Metric)를 수집하고 분석하여 애플리케이션 성능을 최적화 해준다
 * **그러므로 개발자는 오직 애플리케이션 개발에 집중할 수 있게 해준다**
+
+
+### 처리 구조
+
+* 클라이언트는 Elastic Beanstalk 애플리케이션에 HTTP 요청을 전송한다
+* 그러면 배포된 애플리케이션 버전이 요청을 처리하고 응답을 반환하도록 Elastic Beanstalk가 허용한다
+* S3는 다양한 애플리케이션 버전을 저장하는 데 사용된다
+
+![화면 캡처 2023-05-11 152433](https://github.com/johndoekim/cloudnote/assets/127470168/fa00c2a3-9722-412c-9d64-44ecdb83c84c)
