@@ -38,3 +38,27 @@ AWS Elastic Beanstalk는 개발자가 애플리케이션 Code를 업로드하면
 ![123](https://github.com/johndoekim/cloudnote/assets/127470168/f6a9edca-11b8-4fee-b581-a6590e6b9018)
 
 ![234](https://github.com/johndoekim/cloudnote/assets/127470168/202fce27-98d2-48af-a770-9a30a70e76f0)
+
+![화면 캡처 2023-05-11 154446](https://github.com/johndoekim/cloudnote/assets/127470168/a90ff724-9995-4925-8262-51913ec45c32)
+
+### 업데이트 및 배포
+
+다음과 같이 명령어를 실행하여 임의의 테스트 앱을 만든다
+
+![화면 캡처 2023-05-11 154613](https://github.com/johndoekim/cloudnote/assets/127470168/8f39fe39-2a91-40af-84de-26df91ce72cc)
+
+파일을 업로드 한다.
+
+![화면 캡처 2023-05-11 154812](https://github.com/johndoekim/cloudnote/assets/127470168/9ab3b9bd-59f2-41fe-9ff0-952af0b8d1f3)
+
+결과 확인 !
+
+
+![화면 캡처 2023-05-11 155355](https://github.com/johndoekim/cloudnote/assets/127470168/b04304bd-c793-45af-ba70-c97e092626db)
+
+
+다음 버전으로 업데이트 후 확인 
+
+![화면 캡처 2023-05-11 155614](https://github.com/johndoekim/cloudnote/assets/127470168/0e3fdc3b-65f5-4325-832a-18db07b867d5)
+
+
