@@ -77,3 +77,8 @@ AWS Elastic Beanstalk는 개발자가 애플리케이션 Code를 업로드하면
 이전 버전으로 되돌아갔음을 확인한다
 
 
+마지막은 DNS 레코드를 만들어서 쉽게 접속 !
+
+![화면 캡처 2023-05-11 160325](https://github.com/johndoekim/cloudnote/assets/127470168/eaa73c0e-ebf5-404e-87ac-efa0cdd13c5a)
+
+
