@@ -12,3 +12,12 @@ VPC는 사용자의 계정에 귀속되는 가상 네트워크. 다른 가상 �
 1. 그 후 라우팅 테이블을 수정해준다.
 
 https://docs.aws.amazon.com/ko_kr/vpc/latest/peering/vpc-peering-routing.html
+
+
+## Elastic Beanstalk
+
+AWS Elastic Beanstalk는 개발자가 애플리케이션 Code를 업로드하면
+
+* Server Provisioning, Load Balancing, Auto Scaling, Monitoring 등 서버 관리 작업을 대부분 AWS가 처리하여 준다
+* 또한 Log 및 지표(Metric)를 수집하고 분석하여 애플리케이션 성능을 최적화 해준다
+* **그러므로 개발자는 오직 애플리케이션 개발에 집중할 수 있게 해준다**
