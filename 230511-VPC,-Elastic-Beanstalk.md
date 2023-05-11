@@ -30,3 +30,11 @@ AWS Elastic Beanstalk는 개발자가 애플리케이션 Code를 업로드하면
 * S3는 다양한 애플리케이션 버전을 저장하는 데 사용된다
 
 ![화면 캡처 2023-05-11 152433](https://github.com/johndoekim/cloudnote/assets/127470168/fa00c2a3-9722-412c-9d64-44ecdb83c84c)
+
+### 생성해보기
+생성에 관한 옵션이 많지만, 가장 중요한 점 중 하나는 S3 접근 권한을 줘야 한다.
+다음과 같이 성공.
+
+![123](https://github.com/johndoekim/cloudnote/assets/127470168/f6a9edca-11b8-4fee-b581-a6590e6b9018)
+
+![234](https://github.com/johndoekim/cloudnote/assets/127470168/202fce27-98d2-48af-a770-9a30a70e76f0)
