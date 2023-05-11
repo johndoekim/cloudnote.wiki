@@ -62,3 +62,18 @@ AWS Elastic Beanstalk는 개발자가 애플리케이션 Code를 업로드하면
 ![화면 캡처 2023-05-11 155614](https://github.com/johndoekim/cloudnote/assets/127470168/0e3fdc3b-65f5-4325-832a-18db07b867d5)
 
 
+
+
+롤백도 가능하다.
+
+![화면 캡처 2023-05-11 155754](https://github.com/johndoekim/cloudnote/assets/127470168/6706057d-fda7-4de3-a16e-03afef3c94f4)
+![화면 캡처 2023-05-11 155809](https://github.com/johndoekim/cloudnote/assets/127470168/eda31cb9-3181-47f0-a29c-cb6b3db31f5c)
+
+
+결과 확인 !
+
+![화면 캡처 2023-05-11 155836](https://github.com/johndoekim/cloudnote/assets/127470168/d7e699a3-f0a1-49aa-9062-89199ff6a335)
+
+이전 버전으로 되돌아갔음을 확인한다
+
+
