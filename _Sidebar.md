@@ -26,6 +26,7 @@
   - [AWS EC2](https://github.com/johndoekim/cloudnote/wiki/230508-EC2)
   - [AWS EC2, S3](https://github.com/johndoekim/cloudnote/wiki/230509-EC2,-S3)
   - [AWS S3, VPC](https://github.com/johndoekim/cloudnote/wiki/230510-EFS,-VPC)
+  - [AWS Beanstalk](https://github.com/johndoekim/cloudnote/wiki/230511-VPC,-Elastic-Beanstalk)
 
 
 - [IT 인프라와 클라우드]
