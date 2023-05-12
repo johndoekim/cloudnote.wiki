@@ -33,12 +33,23 @@ joshnkim@joshnkim.onmicrosoft.com
 
 
 
-구독 계정은
+
+
+## azure 사용자 관리 원칙
+
+azure도 구독 계정(aws의 root 계정)을 사용하지 말고 새로운 계정을 만들어서 subscription 계층에서 owner 롤을 주는것이 좋다.
+
+
+### azure 사용자 관리
+
+구독 계정은 기본적으로
+
 aad-role에선 globaladministrator 롤을 가지고
 
 azure portal에선 subscription 계층에서 owner 롤을 가진다.
 
 
-권한 주기
+### 권한 주기
 
 subscriptions - access contirl(iam) - Add role assignment - role과 대상을 선택한다.
+
