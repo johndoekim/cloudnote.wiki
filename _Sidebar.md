@@ -29,6 +29,10 @@
   - [AWS Beanstalk](https://github.com/johndoekim/cloudnote/wiki/230511-VPC,-Elastic-Beanstalk)
 
 
+- [Azure]
+  -[Azure ad 기초 개념](https://github.com/johndoekim/cloudnote/wiki/230512-azure-ad)
+
+
 - [IT 인프라와 클라우드]
   - [IT infrastructure 개요](https://github.com/johndoekim/cloudnote/wiki/230331-it-infrastructure-개요)
   - [Cloud computing](https://github.com/johndoekim/cloudnote/wiki/230403-2일차-Cloud-Computing-소개)
