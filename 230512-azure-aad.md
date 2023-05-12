@@ -25,7 +25,7 @@ azure portal 구독 계정 : joshdoe259@outlook.com
 
 ### maso developer(microsoft 365)
 
-Tenant:joshnkim.onmicrosoft.com
+Tenant:joshnkim@joshnkim.onmicrosoft.com
 
 joshnkim@joshnkim.onmicrosoft.com
 
