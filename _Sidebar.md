@@ -32,6 +32,7 @@
 - [Azure]
   - [Azure ad 기초 개념](https://github.com/johndoekim/cloudnote/wiki/230512-azure-ad)
   - [Azure Policy](https://github.com/johndoekim/cloudnote/wiki/230515-Policy)
+  - [Azure Netwotk](https://github.com/johndoekim/cloudnote/wiki/230516-virtual-network)
 
 
 - [IT 인프라와 클라우드]
