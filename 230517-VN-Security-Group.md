@@ -48,3 +48,50 @@ VM2에서 VM3로 핑은 성공한다
 ![화면 캡처 2023-05-17 112954](https://github.com/johndoekim/cloudnote/assets/127470168/e472c293-c0b7-40c0-a5cc-2a838ed6dfcb)
 
 내부에선 외부로 통신이 가능하다.
+
+
+
+
+***
+
+# Peering
+
+피어링된 가상 네트워크의 경우, 가상 네트워크의 리소스는 피어링된 가상 네트워크의 리소스와 직접 연결할 수 있습니다.
+
+동일한 지역에서 피어링된 가상 네트워크에 있는 가상 머신 간의 네트워크 대기 시간은 단일 가상 네트워크 내의 대기 시간과 같습니다. 네트워크 처리량은 해당 크기에 비례하는 가상 머신에 허용되는 대역폭을 기반으로 합니다. 피어링 내에서 대역폭에 대한 추가 제한이 없습니다.
+
+피어링된 가상 네트워크에 있는 가상 머신 간의 트래픽은 게이트웨이나 공용 인터넷을 통해서가 아니라 Microsoft 백본 인프라를 통해 직접 라우팅됩니다.
+
+
+
+
+## Local Peering
+
+피어링을 하지 않았을 경우 내부로의 vpc 통신은 기본적으로 불가능하다.
+
+![화면 캡처 2023-05-17 150343](https://github.com/johndoekim/cloudnote/assets/127470168/001f8437-d9c8-4c4d-b177-5c03445318ad)
+
+
+
+
+### vnet0에서 vnet1과 vnet2와의 피어링 설정
+
+
+![화면 캡처 2023-05-17 151024](https://github.com/johndoekim/cloudnote/assets/127470168/c868b655-fe32-4ae4-93a4-48b5bb9ce001)
+
+
+vnet 1,2에 자동으로 추가 되어 있다.
+
+![화면 캡처 2023-05-17 151035](https://github.com/johndoekim/cloudnote/assets/127470168/440d5d01-3f04-4e3f-a7d1-fd651fd7aa84)
+
+![화면 캡처 2023-05-17 151046](https://github.com/johndoekim/cloudnote/assets/127470168/60326bb2-adc7-49ee-9244-dfb9edf21134)
+
+
+
+### 결과
+
+이전에 되지 않았던 ping 통신이 정상적으로 가능하다.
+
+![화면 캡처 2023-05-17 150701](https://github.com/johndoekim/cloudnote/assets/127470168/1f703a4a-6c88-4dbf-9fcd-0cc1f7678e0c)
+
+![화면 캡처 2023-05-17 150934](https://github.com/johndoekim/cloudnote/assets/127470168/0a1907dd-1e90-43c3-adfb-ebd5b9ca06c7)
