@@ -95,3 +95,13 @@ vnet 1,2에 자동으로 추가 되어 있다.
 ![화면 캡처 2023-05-17 150701](https://github.com/johndoekim/cloudnote/assets/127470168/1f703a4a-6c88-4dbf-9fcd-0cc1f7678e0c)
 
 ![화면 캡처 2023-05-17 150934](https://github.com/johndoekim/cloudnote/assets/127470168/0a1907dd-1e90-43c3-adfb-ebd5b9ca06c7)
+
+
+
+## Global Peering
+
+서로 다른 리젼에서도 통신이 가능하다. 설정 방법은 위와 같고 다른 리젼에 있는 vn을 선택해주면 된다.
+
+![화면 캡처 2023-05-17 155139](https://github.com/johndoekim/cloudnote/assets/127470168/e1973d48-9097-42d1-b66f-31d994a32b19)
+
+
