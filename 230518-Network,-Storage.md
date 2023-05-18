@@ -95,11 +95,70 @@ degraded를 확인하고
 
 ***
 
+# Storage 
+
+<img width="957" alt="Screenshot 2023-05-18 at 5 42 02 PM" src="https://github.com/johndoekim/cloudnote/assets/127470168/837dbbef-f054-4aa1-8d73-9dd7309387e9">
+
+
+### Storage Explore를 통한 관리
+
+azure 포탈을 사용 할 수도 있지만 Azure Storage Explore를 사용 할 수도 있다. 이 때 주의할 점은 메인 테넌트에서 filter 옵션을 설정해야 subscription이 보이고
+관리가 가능하다.
+
+<img width="461" alt="Screenshot 2023-05-18 at 4 42 30 PM" src="https://github.com/johndoekim/cloudnote/assets/127470168/f91e809d-4856-4cb1-92c9-4fe5aaa7d926">
+
+
+
+
 ### Azure Static Website on SA
 
 Storage Account를 생성 한 후 static website를 활성화 시키면 sa 컨테이너에 $Web이 생긴다. 그곳에 index.html을 올려두면 된다.
 
 <img width="586" alt="Screenshot 2023-05-18 at 3 00 37 PM" src="https://github.com/johndoekim/cloudnote/assets/127470168/678eb2aa-014b-4ca1-8dcf-180d7ca202a8">
 
+
+## Azure File Share
+
+Azure Files는 산업 표준 [SMB(서버 메시지 블록) 프로토콜](https://learn.microsoft.com/ko-kr/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview), [NFS(네트워크 파일 시스템) 프로토콜](https://en.wikipedia.org/wiki/Network_File_System) 및 [Azure Files REST API](https://learn.microsoft.com/ko-kr/rest/api/storageservices/file-service-rest-api)를 통해 액세스할 수 있는 클라우드에서 완전 관리형 파일 공유를 제공합니다. Azure File 공유는 클라우드 또는 온-프레미스 배포를 통해 동시에 탑재될 수 있습니다. SMB Azure 파일 공유는 Windows, Linux, macOS 클라이언트에서 액세스할 수 있습니다. NFS Azure 파일 공유는 Linux 클라이언트에서 액세스할 수 있습니다. 또한 데이터가 사용되는 위치 근처에서 빠르게 액세스하기 위해 [Azure 파일 동기화](https://learn.microsoft.com/ko-kr/azure/storage/file-sync/file-sync-introduction)를 사용하여 SMB Azure 파일 공유를 Windows 서버에서 캐시할 수 있습니다.
+
+
+### 장점
+
+용이성. 
+
+Azure 파일 공유가 컴퓨터에 탑재된 경우 데이터에 액세스하기 위해 특별한 작업을 수행할 필요가 없습니다. 파일 공유가 탑재된 경로로 이동하여 파일을 열거나 수정하기만 하면 됩니다.
+공유 액세스 Azure 파일 공유는 산업 표준 SMB 및 NFS 프로토콜을 지원합니다. 즉, 애플리케이션 호환성에 대한 걱정 없이 온-프레미스 파일 공유를 Azure 파일 공유로 원활하게 바꿀 수 있습니다. 여러 머신, 애플리케이션 및 애플리케이션 인스턴스 간에 파일 시스템을 공유할 수 있다는 것은 공유성이 필요한 애플리케이션에 중요한 이점입니다.
+
+
+완벽한 관리 
+
+Azure 파일 공유는 하드웨어 또는 OS를 관리할 필요 없이 만들 수 있습니다. 즉 서버 OS를 중요한 보안 업그레이드로 패치하거나 결함이 있는 하드 디스크를 교체하지 않아도 된다는 것입니다.
+
+
+스크립팅 및 도구 지원 
+
+PowerShell cmdlet 및 Azure CLI를 사용하여 Azure 애플리케이션 관리의 일부로 Azure 파일 공유를 만들고, 탑재하고, 관리할 수 있습니다. Azure Portal 및 Azure Storage Explorer를 사용하여 Azure 파일 공유를 만들고 관리할 수 있습니다.
+복원력. Azure Files는 처음부터 항상 사용할 수 있도록 빌드되었습니다. 온-프레미스 파일 공유를 Azure Files로 바꾸는 경우 로컬 정전 또는 네트워크 문제를 처리하기 위해 더 이상 주의할 필요가 없습니다.
+
+
+친숙한 프로그래밍 
+
+Azure에서 실행 중인 애플리케이션은 [파일 시스템 I/O API](https://learn.microsoft.com/ko-kr/dotnet/api/system.io.file)를 통해 공유 데이터에 액세스할 수 있습니다. 따라서 개발자는 기존의 코드와 기술을 이용하여 기존 애플리케이션을 마이그레이션할 수 있습니다. 시스템 IO API 외에도 [Azure Storage 클라이언트 라이브러리](https://learn.microsoft.com/ko-kr/previous-versions/azure/dn261237(v=azure.100)) 또는 [Azure Files REST API](https://learn.microsoft.com/ko-kr/rest/api/storageservices/file-service-rest-api)를 사용할 수 있습니다.
+
+
+
+
+### 사용해보기
+
+파일 쉐어에 파일을 업로드 한다.
+
+<img width="825" alt="Screenshot 2023-05-18 at 5 24 25 PM" src="https://github.com/johndoekim/cloudnote/assets/127470168/b21f89be-8ddc-4306-87c1-8e71c7ef0425">
+
+
+Azure에서 제공하는 스크립트를 vm 속 머신에 입력한다.
+
+다음과 같이 네트워크 드라이브가 생성되며 파일이 쉽게 공유됨을 알 수 있다.
+
+<img width="565" alt="Screenshot 2023-05-18 at 5 39 52 PM" src="https://github.com/johndoekim/cloudnote/assets/127470168/163f1b4a-bcf7-4be4-9507-17a2142e7a15">
 
 
