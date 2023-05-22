@@ -36,6 +36,7 @@
   - [Azure Network 세부](https://github.com/johndoekim/cloudnote/wiki/230517-VN,-SG,-LB)
   - [Azure Network, storage](https://github.com/johndoekim/cloudnote/wiki/230518-Network,-Storage)
   - [Azure VN, VM](https://github.com/johndoekim/cloudnote/wiki/230519-VN,-VM)
+  - [Azure ACI, AKS](https://github.com/johndoekim/cloudnote/wiki/230522-ACI,-AKS)
 
 - [IT 인프라와 클라우드]
   - [IT infrastructure 개요](https://github.com/johndoekim/cloudnote/wiki/230331-it-infrastructure-개요)
