@@ -11,3 +11,6 @@ ALLOWED_HOST에 호스트네임 추가
 
 타임존 설정
 
+
+
+requiremnets 파일 생성하고 whitenoises, psycopg2, gunicorn 설치 등 새로 배운게 많았다.
